@@ -35,7 +35,7 @@ vim.cmd("colorscheme gruvbox")
 
 -- Базовые настройки Python
 vim.opt.number = true
-vim.opt.numberwidth = 2
+vim.opt.numberwidth = 4
 vim.opt.signcolumn = "yes:1"
 vim.opt.foldcolumn = "0"
 vim.opt.autoread = true
