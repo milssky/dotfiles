@@ -48,6 +48,25 @@ function M.setup()
     callback = match_gutter_to_normal,
     group = ui_group,
   })
+
+  vim.api.nvim_create_autocmd({
+    "FocusLost",
+    "BufLeave",
+    "WinLeave",
+    "TermEnter",
+    }, {
+        group = vim.api.nvim_create_augroup("AutoSave", { clear = true }),
+        callback = function()
+            if vim.bo.modified
+                and vim.bo.buftype == ""
+                and vim.bo.modifiable
+                and not vim.bo.readonly
+                and vim.fn.expand("%") ~= ""
+            then
+                vim.cmd("silent update")
+            end
+        end,
+    })
 end
 
 return M

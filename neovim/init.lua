@@ -38,7 +38,7 @@ vim.opt.number = true
 vim.opt.numberwidth = 2
 vim.opt.signcolumn = "yes:1"
 vim.opt.foldcolumn = "0"
-
+vim.opt.autoread = true
 _G.dotfiles_statuscolumn = function()
   if vim.v.virtnum ~= 0 then
     return ""
